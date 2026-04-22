@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Trishaa 💖</title>
+<style>
+body { margin:0; font-family:'Segoe UI'; background:linear-gradient(135deg,#ffd6e0,#ffe6f0); overflow:hidden; text-align:center; }
+.page{display:none;height:100vh;padding:40px 10px;position:relative;} 
+.active{display:block;}
+
+h1{font-size:clamp(1.8rem,5vw,2.8rem);color:#ff4d88;animation:glow 2s infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 10px #ff99cc;}to{text-shadow:0 0 25px #ff4d88;}}
+
+.name{font-size:clamp(2rem,6vw,3rem);color:#ff1a66;animation:pop 1s infinite alternate;}
+@keyframes pop{from{transform:scale(1);}to{transform:scale(1.2);}}
+
+p{font-size:clamp(1rem,3vw,1.3rem);margin:20px;}
+
+.btn{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+background:#ff4d88;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:30px;
+cursor:pointer;
+font-size:1rem;
+z-index:10;
+}
+
+.game-heart{position:absolute;font-size:30px;cursor:pointer;}
+
+.big-message{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+font-size:clamp(2rem,8vw,4rem);
+color:#ff1a66;
+animation:zoomIn 1.5s forwards;
+text-shadow:0 0 20px pink;
+}
+
+@keyframes zoomIn{
+from{transform:translate(-50%,-50%) scale(0);opacity:0;}
+to{transform:translate(-50%,-50%) scale(1);opacity:1;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>Happy Birthday 💖</h1>
+<div class="name">Trishaa ✨</div>
+<p>Meri amazing didi ke liye 💕</p>
+<button class="btn" style="top:70%" onclick="nextPage(2)">Start Surprise 🎁</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1>Catch Me 😜</h1>
+<p id="countdown">Time: 12</p>
+<button class="btn" id="runBtn" style="top:70%">Mujhe pakdo 😝</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>Game Time 💕</h1>
+<p>10 hearts pakdo ❤️</p>
+<p id="score">Score: 0 / 10</p>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>Almost There 💖</h1>
+<p>Ek last surprise baaki hai 🎁</p>
+<button class="btn" style="top:70%" onclick="nextPage(5)">Open 💌</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page" id="page5">
+<div class="big-message">Love You Didi 💖</div>
+</div>
+
+<script>
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  if(n===2) startCountdown();
+}
+
+// Countdown
+let timeLeft=12; let unlocked=false;
+function startCountdown(){
+const timer=setInterval(()=>{
+timeLeft--; document.getElementById('countdown').innerText='Time: '+timeLeft;
+if(timeLeft<=0){unlocked=true; clearInterval(timer); document.getElementById('runBtn').innerText='Now click 😅';}
+},1000);
+}
+
+// Moving Button
+const runBtn=document.getElementById('runBtn');
+runBtn?.addEventListener('mouseover',()=>{
+if(!unlocked){
+runBtn.style.left=Math.random()*(window.innerWidth-120)+'px';
+runBtn.style.top=Math.random()*(window.innerHeight-80)+'px';
+} else {runBtn.onclick=()=>nextPage(3);}
+});
+
+// Game
+let score=0;
+function createGameHeart(){
+const heart=document.createElement('div');
+heart.className='game-heart'; heart.innerHTML='💖';
+heart.style.left=Math.random()*window.innerWidth+'px';
+heart.style.top=Math.random()*window.innerHeight+'px';
+
+let move=setInterval(()=>{
+heart.style.left=Math.random()*window.innerWidth+'px';
+heart.style.top=Math.random()*window.innerHeight+'px';
+},2000);
+
+heart.onclick=()=>{
+score++; document.getElementById('score').innerText='Score: '+score+' / 10'; heart.remove(); clearInterval(move);
+if(score>=10){setTimeout(()=>nextPage(4),500);} };
+
+// wrong click sound
+heart.addEventListener('mouseleave',()=>{
+let audio=new Audio('https://www.soundjay.com/button/beep-07.wav');
+audio.play();
+});
+
+document.getElementById('page3').appendChild(heart);
+setTimeout(()=>{heart.remove(); clearInterval(move);},4000);
+}
+
+setInterval(()=>{if(document.getElementById('page3').classList.contains('active'))createGameHeart();},1200);
+</script>
+
+</body>
+</html>
